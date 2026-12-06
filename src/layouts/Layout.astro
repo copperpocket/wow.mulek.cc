@@ -1,0 +1,74 @@
+---
+import "@/styles/global.css";
+import Crest from "@/components/Crest.astro";
+
+const { title, description = "How to join Duckcraft, a small World of Warcraft: Wrath of the Lich King realm, and what to expect once you're in.", noindex = false } = Astro.props;
+const pageTitle = title ? `${title} · Duckcraft` : "Duckcraft · a Wrath of the Lich King realm";
+const canonical = new URL(Astro.url.pathname, Astro.site);
+
+const nav = [
+  { href: "/", label: "Realm" },
+  { href: "/join", label: "How to join" },
+  { href: "/rules", label: "Rules" },
+  { href: "/addons", label: "Addons" },
+  { href: "/account", label: "Get an account" },
+];
+const current = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#070b14" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    {noindex && <meta name="robots" content="noindex" />}
+  </head>
+  <body class="flex flex-col">
+    <header class="bg-night-2">
+      <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-4 sm:px-6">
+        <a href="/" class="flex items-center gap-2 text-ink no-underline hover:text-gold">
+          <Crest />
+          <span class="font-display text-xl font-bold tracking-wide text-gold">Duckcraft</span>
+        </a>
+        <nav aria-label="Main">
+          <ul class="flex flex-wrap gap-x-5 gap-y-1 font-display text-base font-semibold">
+            {nav.map(({ href, label }) => (
+              <li>
+                <a
+                  href={href}
+                  class:list={["no-underline hover:text-gold", current === href ? "text-gold" : "text-ink"]}
+                  aria-current={current === href ? "page" : undefined}
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+      <div class="rune-line"></div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="mt-auto">
+      <div class="rune-line"></div>
+      <div class="bg-night-2">
+        <div class="mx-auto flex max-w-5xl flex-wrap justify-between gap-2 px-4 py-5 text-sm text-muted sm:px-6">
+          <p>Run by <a href="https://mulek.cc" class="text-gold hover:text-ink">mulek.cc</a>. Questions? Use the <a href="https://mulek.cc/contact" class="text-gold hover:text-ink">contact form</a>.</p>
+          <p>A private fan server. Not affiliated with or endorsed by Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment, Inc.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

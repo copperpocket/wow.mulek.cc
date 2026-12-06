@@ -1,0 +1,64 @@
+---
+export const prerender = true;
+import Layout from "@/layouts/Layout.astro";
+import { addons, modules } from "@/config/server.js";
+---
+<Layout title="Addons" description="Recommended client addons for Duckcraft, how to install them, and the server modules you'll meet in game.">
+  <div class="page max-w-3xl">
+    <h1 class="mb-4 text-4xl sm:text-5xl">Addons</h1>
+    <p class="mb-10 text-lg text-muted">
+      None of these are required, but they make Duckcraft nicer. Both are open source and made by us.
+    </p>
+
+    <section aria-labelledby="client-addons" class="mb-12">
+      <h2 id="client-addons" class="mb-5 text-3xl">Recommended addons</h2>
+      <ul class="flex flex-col gap-5">
+        {addons.map((a) => (
+          <li class="frame flex flex-col gap-3 p-5">
+            <h3 class="text-xl text-gold">{a.name}</h3>
+            <p class="text-muted">{a.text}</p>
+            <p class="text-sm text-muted">Folder name: <code class="text-ink">{a.folder}</code></p>
+            <div class="flex flex-wrap gap-3">
+              <a href={a.download} class="btn btn-frost">Download .zip</a>
+              <a href={a.url} class="btn" rel="noopener">View on GitHub</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="install" class="mb-12">
+      <h2 id="install" class="mb-4 text-3xl">Installing an addon</h2>
+      <ol class="ml-5 flex list-decimal flex-col gap-2 text-muted">
+        <li>Close the game.</li>
+        <li>Download the addon's <code class="text-ink">.zip</code> and extract it.</li>
+        <li>
+          Open your World of Warcraft folder, then <code class="text-ink">Interface</code>, then <code class="text-ink">AddOns</code>. Create
+          those folders if they don't exist.
+        </li>
+        <li>
+          Copy the addon's folder in, and rename it to the <strong class="text-ink">folder name</strong> listed above. GitHub downloads add
+          extras like <code>-main</code> to the name, and the game ignores addons whose folder name doesn't match.
+        </li>
+        <li>Start the game. On the character screen, click <strong class="text-ink">AddOns</strong> (bottom left) to check it's turned on.</li>
+      </ol>
+      <p class="mt-4 text-sm text-muted">
+        If the AddOns list says <em>Out of date</em>, tick <strong>Load out of date AddOns</strong> at the top of that list.
+      </p>
+    </section>
+
+    <section aria-labelledby="modules">
+      <h2 id="modules" class="mb-3 text-3xl">On the server</h2>
+      <p class="mb-5 text-muted">These run on the realm itself. There's nothing to install; you'll just see them in game.</p>
+      <ul class="grid gap-5 sm:grid-cols-2">
+        {modules.map((m) => (
+          <li class="frame p-5">
+            <h3 class="mb-2 text-lg text-gold">{m.name}</h3>
+            <p class="mb-3 text-muted">{m.text}</p>
+            <a href={m.url} rel="noopener">Source on GitHub →</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Layout>

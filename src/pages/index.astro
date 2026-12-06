@@ -1,0 +1,67 @@
+---
+export const prerender = true;
+import Layout from "@/layouts/Layout.astro";
+import CopyText from "@/components/CopyText.astro";
+import { server, features } from "@/config/server.js";
+
+const steps = [
+  { n: "I", title: "Get an account", text: "Duckcraft is invite-only. Send a request and we'll set up your account.", href: "/account", cta: "Request an account" },
+  { n: "II", title: "Get the 3.3.5a client", text: `You need World of Warcraft ${server.version} (build ${server.build}). Newer clients can't connect.`, href: "/join#client", cta: "Client help" },
+  { n: "III", title: "Set the realmlist", text: "Point your game at our realm with one line in realmlist.wtf, then log in.", href: "/join#realmlist", cta: "Connect guide" },
+];
+---
+<Layout>
+  <div class="page">
+    <section class="mb-14 text-center">
+      <p class="mb-3 text-sm uppercase tracking-[0.3em] text-frost">{server.game}</p>
+      <h1 class="mb-5 text-5xl text-gold sm:text-7xl">{server.name}</h1>
+      <p class="mx-auto mb-8 max-w-2xl text-lg text-muted">{server.tagline}</p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="/account" class="btn btn-frost">Request an account</a>
+        <a href="/join" class="btn">How to join</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="realm" class="frame mb-14 grid gap-6 p-6 sm:p-8 md:grid-cols-[1fr_auto] md:items-center">
+      <div>
+        <h2 id="realm" class="mb-3 text-3xl">The realm</h2>
+        <p class="mb-4 text-muted">{server.summary}</p>
+        <div class="flex flex-wrap gap-2 text-sm">
+          <span class="tag text-gold">Wrath {server.version}</span>
+          <span class="tag text-frost">{server.core}</span>
+          <span class="tag text-muted">Invite-only</span>
+        </div>
+      </div>
+      <div class="flex flex-col gap-2">
+        <p class="text-sm text-muted">Realmlist</p>
+        <CopyText text={`set realmlist ${server.realmlist}`} />
+      </div>
+    </section>
+
+    <section aria-labelledby="expect" class="mb-14">
+      <h2 id="expect" class="mb-6 text-3xl">What to expect</h2>
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {features.map((f) => (
+          <li class="frame p-5">
+            <h3 class="mb-2 text-lg text-gold">{f.title}</h3>
+            <p class="text-muted">{f.text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="start">
+      <h2 id="start" class="mb-6 text-3xl">Getting started</h2>
+      <ol class="grid gap-5 md:grid-cols-3">
+        {steps.map((step) => (
+          <li class="frame flex flex-col gap-3 p-5">
+            <span class="font-display text-3xl text-frost">{step.n}</span>
+            <h3 class="text-xl">{step.title}</h3>
+            <p class="text-muted">{step.text}</p>
+            <a href={step.href} class="mt-auto">{step.cta} →</a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </div>
+</Layout>

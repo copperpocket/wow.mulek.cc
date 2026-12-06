@@ -1,0 +1,103 @@
+---
+export const prerender = true;
+import Layout from "@/layouts/Layout.astro";
+import { server } from "@/config/server.js";
+
+const HCAPTCHA_SITE_KEY = import.meta.env.PUBLIC_HCAPTCHA_SITE_KEY;
+---
+<Layout title="Get an account" description="Request an account on Duckcraft.">
+  <div class="page max-w-2xl">
+    <h1 class="mb-4 text-4xl sm:text-5xl">Get an account</h1>
+    <p class="mb-8 text-lg text-muted">
+      {server.name} is invite-only, and accounts are made by hand. Tell us the account name you'd like and we'll email you your login
+      details once it's ready, usually within a day or two.
+    </p>
+
+    <form id="account-form" class="frame flex flex-col gap-5 p-5 sm:p-7" novalidate>
+      <div class="flex flex-col gap-1">
+        <label for="account" class="font-display text-lg font-bold">Account name</label>
+        <input id="account" name="account" class="field uppercase" required minlength="3" maxlength="16" pattern="[A-Za-z0-9]{3,16}"
+          autocomplete="username" autocapitalize="characters" spellcheck="false" />
+        <p class="text-sm text-muted">3 to 16 letters or numbers. This is what you type to log in; your characters get their own names in game.</p>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label for="email" class="font-display text-lg font-bold">Email</label>
+        <input id="email" name="email" type="email" class="field" required maxlength="254" autocomplete="email" />
+        <p class="text-sm text-muted">Only used to send your login details.</p>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label for="note" class="font-display text-lg font-bold">How do you know us?</label>
+        <textarea id="note" name="note" class="field min-h-28" required maxlength="1000"
+          placeholder="For example: a friend invited you, or we play together."></textarea>
+      </div>
+
+      <label class="flex items-start gap-2">
+        <input type="checkbox" name="needsClient" class="mt-1 size-4 accent-frost" />
+        <span>I need help getting the {server.version} game client.</span>
+      </label>
+
+      <div class="h-captcha" data-sitekey={HCAPTCHA_SITE_KEY} data-theme="dark"></div>
+
+      <div class="flex flex-wrap items-center gap-4">
+        <button id="submit-button" type="submit" class="btn btn-frost">Send request</button>
+        <p id="form-status" class="text-muted" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <p class="mt-6 text-sm text-muted">By joining you agree to follow the <a href="/rules">rules</a>.</p>
+  </div>
+</Layout>
+
+<script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+<script>
+  declare const hcaptcha: { getResponse(): string; reset(): void } | undefined;
+
+  const form = document.getElementById("account-form") as HTMLFormElement | null;
+  const status = document.getElementById("form-status")!;
+  const button = document.getElementById("submit-button") as HTMLButtonElement;
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const field = (name: string) => (form.elements.namedItem(name) as HTMLInputElement).value.trim();
+    const data = {
+      account: field("account").toUpperCase(),
+      email: field("email"),
+      note: field("note"),
+      needsClient: (form.elements.namedItem("needsClient") as HTMLInputElement).checked,
+      captcha: typeof hcaptcha === "undefined" ? "" : hcaptcha.getResponse(),
+    };
+
+    if (!data.account || !data.email || !data.note) {
+      status.textContent = "Please fill in all fields.";
+      return;
+    }
+    if (!/^[A-Z0-9]{3,16}$/.test(data.account)) {
+      status.textContent = "Account names are 3 to 16 letters or numbers, with no spaces or symbols.";
+      return;
+    }
+    if (!data.captcha) {
+      status.textContent = "Please complete the captcha.";
+      return;
+    }
+
+    button.disabled = true;
+    status.textContent = "Sending...";
+    try {
+      const res = await fetch("/api/account", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      const json = await res.json().catch(() => ({}));
+      status.textContent = json.message || (res.ok ? "Request sent!" : "Something went wrong.");
+      if (res.ok) form.reset();
+    } catch {
+      status.textContent = "Couldn't send your request. Please try again later.";
+    } finally {
+      button.disabled = false;
+      if (typeof hcaptcha !== "undefined") hcaptcha.reset(); // each captcha token only works once
+    }
+  });
+</script>
