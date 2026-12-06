@@ -12,5 +12,5 @@ Site for Duckcraft, the mulek.cc World of Warcraft server (Wrath of the Lich Kin
 
 ## Deployment
 
-- **Pushing to `main` deploys** (once the Dokploy app exists), the same way as `mc.mulek.cc`; see that repo's CLAUDE.md for the Nixpacks Node 22.11 `unifont` pin and the Traefik certificate gotcha (add the domain only after its DNS points at the VPS; if the cert is missing, delete and re-add the domain).
+- **Pushing to `main` deploys.** Dokploy project `wow`, app `wow-mulek-cc` (Nixpacks, live since 2026-12-06), the same way as `mc.mulek.cc`; see that repo's CLAUDE.md for the Nixpacks Node 22.11 `unifont` pin and the Traefik certificate gotcha (add the domain only after its DNS points at the VPS; if the cert is missing, delete and re-add the domain).
 - The realmlist `wow.mulek.cc` is the same name as the website, so the game ports (3724, 8085) have to be forwarded from the VPS to home. See ROADMAP.md.
