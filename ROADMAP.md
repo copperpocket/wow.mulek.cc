@@ -5,7 +5,7 @@
 - [x] Create the Dokploy app (project `wow`, app `wow-mulek-cc`): GitHub repo `wow.mulek.cc`, branch `main`, Nixpacks, env vars copied from the mulek.cc app. Done 2026-12-06; live at https://wow.mulek.cc
 - [x] DNS: CNAME `wow` → `proxy.mulek.cc`, and wait until it resolves **before** adding the domain in Dokploy (Traefik only tries Let's Encrypt once)
 - [x] Add the domain `wow.mulek.cc` (path `/`, port 4321, HTTPS, Let's Encrypt) and check the certificate
-- [ ] Send one real account request end to end
+- [x] Send one real account request end to end (2026-12-06: email arrived)
 - [ ] Link the site from the Duckcraft write-up on mulek.cc (`src/content/projects/warcraft.md`, which still says to use the contact page)
 
 ## Make the realm reachable
